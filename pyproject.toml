@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finddel"
+version = "0.0.1"
+description = "Long InDel detection from long-read metagenomes (read-based, no ML)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["pysam>=0.22", "mappy", "edlib", "numpy", "pandas", "intervaltree", "pyhmmer>=0.10"]
+
+[project.scripts]
+finddel = "finddel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["finddel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

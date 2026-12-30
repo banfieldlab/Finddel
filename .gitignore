@@ -1,0 +1,65 @@
+# data never goes to git
+data/
+findel_data/
+*.bam
+*.bai
+*.pbi
+*.fa
+*.fasta
+*.fq
+*.fastq
+*.gz
+*.vcf
+*.sam
+*.out
+*.err
+slurm-*.out
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+# editor
+.vscode/
+.idea/
+# figures are produced locally and never committed (shuai, 2026-09-18)
+figures/
+CLAUDE.local.md
+mac_hapfirst*/   (moved to the data dir backup/ 2026-10-14)
+results/mac_*/
+
+# API keys never go to git (backup/repo_attic_2026-10-14/llm/README.md; the key lives in ~/.config/findel/anthropic_api_key)
+.env
+*.env
+secrets/
+*api_key*
+*.key
+
+# Tool scratch and local artefacts: TMHMM working folders (TMHMM_<pid>/ in the directory it was run from),
+# downloaded wheels, samtools FASTA indexes
+TMHMM_*/
+*.whl
+*.fai
+
+# Claude Code files stay local and never go to GitHub (shuai, 2026-12-08): the project instructions, the sub-agents,
+# the skills, local settings
+CLAUDE.md
+.claude/
+
+# The working documents stay local and never go to GitHub (shuai, 2026-12-29): the hand-off log, the design and
+# benchmark notes, the false-positive catalogue, the manuscript drafts and their tables
+docs/
+# The same for the working reports of the sub-agents (ladder/reports: audits, mechanism traces, exploratory analyses)
+ladder/
+# The repository on GitHub holds the software only (shuai, 2026-12-29): finddel/, example/, README.md, LICENSE,
+# env.yml, pyproject.toml. The benchmarks and paper analyses (bench/), the SLURM wrappers of our cluster (scripts/)
+# and the unit tests (tests/) are the repository Finddel_analyses_scripts, which has this directory as its working
+# tree; here they are ignored through .git/info/exclude, not through this file (that repository reads it too)
+
+# The one exception to "data never goes to git" (kept last, so no pattern above overrides it): the bundled test dataset of README "Verify installation" (8 MB; example/README.md)
+!example/genome.fa
+!example/genome.fa.fai
+!example/reads.fq.gz
+!example/expected.finddel.vcf
