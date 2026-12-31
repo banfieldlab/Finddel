@@ -152,6 +152,22 @@ This is an option of the `extend` stage, not of `finddel run`: take the `extend`
 
 `sources.tsv` has one line per sample: `sample<TAB>fastq`. Reads of other samples extend the walks and cross their meeting windows; they never enter a depth or allele-fraction count. INFO `CROSS_SAMPLE` says how many were used.
 
+### CRISPR spacers
+
+`finddel crispr` uses the CRISPR spacers of a genome as seeds: it finds the arrays (minced), the new spacers that the reads carry and the assembly lacks, and assembles from the raw reads the elements the spacers target.
+
+```bash
+finddel crispr \
+    --ref genome.fa \
+    --bam /path/to/output/sampleA.bam \
+    --vcf /path/to/output/sampleA.finddel.vcf \
+    --reuse-pool /path/to/output/pool \
+    --minced-bin minced \
+    -o /path/to/output/sampleA.crispr
+```
+
+Output tables (prefix `-o`): `.arrays.tsv`, `.spacers.tsv`, `.targets.tsv` (spacer x target) and `.host_element.tsv`; the assembled elements are in `.elements.fa`. [minced](https://github.com/ctSkennerton/minced) must be installed (it is not in `env.yml`).
+
 
 ---
 
