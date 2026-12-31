@@ -26,7 +26,7 @@
 ### Install from source
 
 ```bash
-git clone https://github.com/wshuai294/Finddel.git
+git clone https://github.com/banfieldlab/Finddel.git
 cd Finddel/
 conda env create -n finddel -f env.yml
 conda activate finddel
@@ -356,7 +356,7 @@ All positions in the tables are 1-based closed intervals (start = first affected
 
 A manuscript is in preparation. Until it is available, please cite this repository:
 
-Finddel: long InDel detection in metagenomes from long reads. https://github.com/wshuai294/Finddel
+Finddel: long InDel detection in metagenomes from long reads. https://github.com/banfieldlab/Finddel
 
 ---
 
